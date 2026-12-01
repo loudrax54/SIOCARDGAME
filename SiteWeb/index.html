@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIO Card Casino game</title>
+
+  <!-- Le fichier CSS contient toute la mise en forme -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== EN-TÊTE : titre + argent du joueur ===== -->
+  <header>
+    <h1>SIO Card Casino game</h1>
+    <div id="argent">0 $</div>
+  </header>
+
+  <!-- ===== MENU : les 4 onglets =====
+       data-onglet doit correspondre à l'id de la <section> à afficher -->
+  <nav id="menu">
+    <button data-onglet="packs" class="actif">Packs</button>
+    <button data-onglet="collection">Collection</button>
+    <button data-onglet="casino">Casino</button>
+  </nav>
+
+  <main>
+
+    <!-- ===== ONGLET 1 : PACKS ===== -->
+    <section id="packs" class="actif">
+      <div class="panneau" style = "text-align-all: center">
+        <h2> Booster SIO - prix : 150 $ </h2> 
+        <p class="discret"></p>
+      </div>
+    
+    <div style = "text-align-all: center " >
+    <button id="boutonPack" class="pack-bouton"  aria-label="Ouvrir un pack" style = "text-align-all: center">
+    <img src="images/booster.png" alt="Pack de cartes"/>
+    </button>
+    </div>
+    <!-- Les cartes tirées sont ajoutées ici par le JavaScript -->
+      <div class="grille" id="resultatPack"></div>
+      
+    </section>
+    <!-- ===== ONGLET 2 : COLLECTION ===== -->
+    <section id="collection">
+      <p class="discret" id="infoCollection"></p>
+      <div class="grille" id="grilleCollection"></div>
+    </section>
+
+    <!-- ===== ONGLET 3 : CASINO (roulette) ===== -->
+    <section id="casino">
+      <div class="panneau">
+        <h2>Roulette</h2>
+
+        <div class="roue-zone">
+        <img id="roueImage" src="images/roulette.png" alt="Roulette">
+        <!-- Conteneur qui fait tourner la bille autour de la roue -->
+        <div id="billeOrbite" class="orbite">
+        <div id="bille" class="bille"></div>
+        </div>
+        </div>
+        <div id="messageRoulette"></div>
+
+        <!-- Paris simples (x2) -->
+        <div class="ligne">
+          <button class="pari" data-pari="rouge">🔴 Rouge (x2)</button>
+          <button class="pari" data-pari="noir">⚫ Noir (x2)</button>
+          <button class="pari" data-pari="pair">Pair (x2)</button>
+          <button class="pari" data-pari="impair">Impair (x2)</button>
+        </div>
+
+        <!-- Pari sur un numéro précis (x36) -->
+        <div class="ligne">
+          <span>ou numéro (0-36, x36) :</span>
+          <input id="numeroPari" type="number" min="0" max="36" placeholder="n°">
+        </div>
+
+        <!-- Mise et bouton de lancement -->
+        <div class="ligne">
+          <span>Mise :</span>
+          <input id="mise" type="number" min="1" value="50">
+          <button class="bouton" id="boutonRoulette">Lancer</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Le JavaScript est chargé en dernier, une fois toute la page lue -->
+  <script src="js/script.js"></script>
+</body>
+</html>

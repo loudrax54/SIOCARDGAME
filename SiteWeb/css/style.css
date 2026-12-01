@@ -1,0 +1,289 @@
+/* =====================================================
+   1. COULEURS ET RÉGLAGES GÉNÉRAUX
+   Les couleurs sont des "variables" : on les change ici
+   une seule fois et tout le site suit.
+   ===================================================== */
+:root {
+  --fond: #1d1b16;          /* fond de la page */
+  --surface: #232229;       /* fond des blocs et des cartes */
+  --texte: #f1eee6;         /* couleur du texte */
+  --discret: #a29d90;       /* texte secondaire (gris) */
+  --bordure: #38363f;       /* couleur des contours */
+  --accent: #9816D9;        /* couleur principale (boutons, argent) */
+
+  /* Une couleur par rareté (0 = commune ... 3 = légendaire) */
+  --rarete-0: #8a8577;
+  --rarete-1: #2b6cb0;
+  --rarete-2: #7b3fb8;
+  --rarete-3: #d69e1c;
+  --rarete-4: #FF0000;
+}
+
+/* Thème sombre : s'active automatiquement si l'appareil est en mode sombre */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #17161a;
+    --surface: #232229;
+    --texte: #f1eee6;
+    --discret: #a29d90;
+    --bordure: #38363f;
+  }
+}
+
+/* La largeur d'un élément inclut son padding et sa bordure (plus simple à calculer) */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, sans-serif;
+}
+
+/* =====================================================
+   2. EN-TÊTE ET MENU
+   ===================================================== */
+header {
+  display: flex;
+  justify-content: space-between;   /* titre à gauche, argent à droite */
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+  position: sticky;                 /* reste visible en haut quand on scrolle */
+  top: 0;
+  z-index: 5;
+}
+
+h1 { font-size: 18px; margin: 0; }
+
+
+#argent {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  padding: 10px 18px;
+  overflow-x: auto;                 /* défilement horizontal sur petit écran */
+}
+
+nav button {
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  padding: 9px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Onglet actuellement sélectionné */
+nav button.actif {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* =====================================================
+   3. CONTENU : sections (onglets)
+   ===================================================== */
+main {
+  max-width: 900px;
+  margin: 0 auto;                   /* centre le contenu */
+  padding: 10px 18px 40px;
+}
+
+/* Toutes les sections sont cachées, sauf celle qui a la classe "actif" */
+section { display: none; }
+section.actif { display: block; }
+
+/* =====================================================
+   4. ÉLÉMENTS RÉUTILISABLES
+   ===================================================== */
+.bouton {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.bouton:disabled { opacity: .4; cursor: not-allowed; }
+
+.panneau {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+}
+.panneau h2 { margin-top: 0; }
+
+.discret { color: var(--discret); font-size: 14px; }
+
+/* Rangée d'éléments alignés qui passent à la ligne si besoin */
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+input {
+  padding: 9px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--fond);
+  color: var(--texte);
+  font-size: 15px;
+  width: 110px;
+}
+
+/* =====================================================
+   5. LES CARTES
+   ===================================================== */
+
+/* Grille : autant de colonnes que possible, chacune d'au moins 130px */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.carte {
+  background: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+/* Visuel de la carte : soit une image, soit un emoji */
+.carte-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;              /* format portrait 3:4 */
+  object-fit: cover;                /* l'image remplit le cadre sans se déformer */
+  border-radius: 8px;
+}
+.carte-emoji { font-size: 40px; }
+
+.carte-nom { font-weight: 600; font-size: 14px; margin-top: 4px; }
+.carte-rarete { font-size: 12px; margin-top: 2px; font-weight: 600; }
+.carte-info { font-size: 13px; color: var(--discret); margin-top: 4px; }
+
+/* Couleur de bordure et de texte selon la rareté */
+.carte.rarete-0 { border-color: var(--rarete-0); }
+.carte.rarete-1 { border-color: var(--rarete-1); box-shadow: 0 0 1px var(--rarete-1);}
+.carte.rarete-2 { border-color: var(--rarete-2); box-shadow: 0 0 7px var(--rarete-2);}
+.carte.rarete-3 { border-color: var(--rarete-3); box-shadow: 0 0 20px var(--rarete-3); }
+.carte.rarete-4 { border-color: var(--rarete-4); box-shadow: 0 0 100px var(--rarete-4); }
+
+.rarete-0 .carte-rarete { color: var(--rarete-0); }
+.rarete-1 .carte-rarete { color: var(--rarete-1); }
+.rarete-2 .carte-rarete { color: var(--rarete-2); }
+.rarete-3 .carte-rarete { color: var(--rarete-3); }
+.rarete-4 .carte-rarete { color: var(--rarete-4); }
+
+/* Carte pas encore découverte : grisée */
+.carte.verrouillee { opacity: .35; filter: grayscale(1); }
+
+/* Animation quand une carte sort d'un pack */
+.carte.nouvelle { animation: apparition .5s; }
+@keyframes apparition {
+  from { transform: scale(.3) rotate(-8deg); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* =====================================================
+   6. ROULETTE
+   ===================================================== */
+
+/* Zone carrée qui contient la roue et la bille */
+.roue-zone {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 10px auto;
+}
+
+/* L'image et le conteneur de la bille occupent toute la zone */
+.roue-zone img,
+.orbite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#roueImage {
+  border-radius: 50%;     /* coupe les coins blancs de l'image */
+  object-fit: cover;
+}
+
+.orbite { pointer-events: none; }
+
+/* La bille : placée en haut du conteneur, qui la fait tourner */
+.bille {
+  position: absolute;
+  left: 50%;
+  top: 1%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;      /* centre la bille horizontalement */
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #222;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+}
+
+#messageRoulette { min-height: 24px; font-weight: 600; margin: 8px 0; }
+
+.pari {
+  border: 2px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pari.actif { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+/* =====================================================
+   7. OUVERTURE PACK
+   ===================================================== */
+.pack-bouton {
+  display: block;
+  width: 140px;
+  margin: 0;
+  padding: 0;
+  background: none;       /* on enlève l'apparence "bouton" */
+  border: 0;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.pack-bouton img {
+  width: 310%;
+  display: block;
+}
+.pack-bouton:hover:not(:disabled) { transform: scale(1.05) rotate(-2deg); }
+.pack-bouton:disabled { opacity: .4; cursor: not-allowed; filter: grayscale(1); }  /* pas assez d'argent */
+
+/* Animation de secousse quand on ouvre le pack */
+.pack-bouton.secoue { animation: secousse .8s; }
+@keyframes secousse {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-8px) rotate(-6deg); }
+  30% { transform: translateX(8px) rotate(6deg); }
+  45% { transform: translateX(-8px) rotate(-6deg); }
+  60% { transform: translateX(8px) rotate(6deg); }
+  80% { transform: scale(1.15); }
+}
